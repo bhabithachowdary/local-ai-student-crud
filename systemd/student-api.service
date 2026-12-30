@@ -1,0 +1,17 @@
+[Unit]
+Description=Local AI Student CRUD FastAPI
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USERNAME
+WorkingDirectory=/opt/local-ai-student-crud
+Environment="PATH=/opt/local-ai-student-crud/.venv/bin"
+Environment="OLLAMA_URL=http://127.0.0.1:11434"
+Environment="OLLAMA_MODEL=llama3.2:3b"
+ExecStart=/opt/local-ai-student-crud/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
